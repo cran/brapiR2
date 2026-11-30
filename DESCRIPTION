@@ -1,7 +1,7 @@
 Package: brapiR2
 Title: A Tidyverse-Native Client for the 'BrAPI' v2 (Breeding API)
         Specification
-Version: 0.2.1
+Version: 0.2.2
 Authors@R: c(
     person("Joash Joshua", "Ayo", , "joashjoshua789@gmail.com",
            role = c("aut", "cre", "cph"),
@@ -43,7 +43,7 @@ Config/Needs/website: rmarkdown, AlphaSimR, AGHmatrix, BGLR, rrBLUP,
         sommer, metan, lme4
 Config/roxygen2/version: 8.1.0
 NeedsCompilation: no
-Packaged: 2026-10-31 17:02:14 UTC; Joshua
+Packaged: 2026-11-30 07:28:23 UTC; Joshua
 Author: Joash Joshua Ayo [aut, cre, cph] (ORCID:
     <https://orcid.org/0009-0007-1642-0172>),
   David Waring [rev] (David reviewed the package (v. 0.1.0) for rOpenSci,
@@ -53,4 +53,4 @@ Author: Joash Joshua Ayo [aut, cre, cph] (ORCID:
     <https://github.com/ropensci/software-review/issues/792>)
 Maintainer: Joash Joshua Ayo <joashjoshua789@gmail.com>
 Repository: CRAN
-Date/Publication: 2026-10-31 17:20:02 UTC
+Date/Publication: 2026-11-30 07:40:02 UTC

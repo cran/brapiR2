@@ -559,7 +559,7 @@ than one map. <code>brapi_get_marker_map()</code> now reads from there
 instead:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="co"># Positions for every variant in the set, wherever they have been placed</span></span>
 <span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>markers <span class="ot">&lt;-</span> <span class="fu">brapi_get_marker_map</span>(con, <span class="at">variantSetDbId =</span> vs_id)</span>
-<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co">#&gt; ℹ Async search started (ID: 021369d2-e0ad-4c0a-8186-3033dccb9200). Polling...</span></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co">#&gt; ℹ Async search started (ID: 191cb28c-7cdd-49d0-a692-502493056786). Polling...</span></span>
 <span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt; Warning: 14 of 20 variants in &quot;variantset1&quot; have no marker position record; returning</span></span>
 <span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt; positions for the remaining 6.</span></span>
 <span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>markers</span>
@@ -702,7 +702,7 @@ credentials.</p>
 <span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>cache_dir <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="st">&quot;brapi_cache_&quot;</span>)</span>
 <span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a><span class="fu">dir.create</span>(cache_dir)</span>
 <span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a>perf_con <span class="ot">&lt;-</span> <span class="fu">brapi_cache_enable</span>(con, <span class="at">ttl =</span> <span class="dv">3600</span>, <span class="at">dir =</span> cache_dir)</span>
-<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a><span class="co">#&gt; ✔ Caching enabled at &#39;C:\Users\Joshua\AppData\Local\Temp\RtmpK0093l\brapi_cache_5a744f9c5b46&#39; (TTL: 3600s)</span></span>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a><span class="co">#&gt; ✔ Caching enabled at &#39;C:\Users\Joshua\AppData\Local\Temp\RtmpSy78Y3\brapi_cache_14485d073a23&#39; (TTL: 3600s)</span></span>
 <span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a></span>
 <span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a><span class="co"># First call: hits the server</span></span>
 <span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a><span class="fu">invisible</span>(<span class="fu">brapi_programs</span>(perf_con))</span>
@@ -741,18 +741,19 @@ package does not set one for you:</p>
 <span id="cb16-7"><a href="#cb16-7" tabindex="-1"></a>  perf_con, brapi_study_data, study_ids, <span class="at">fallback =</span> <span class="cn">TRUE</span></span>
 <span id="cb16-8"><a href="#cb16-8" tabindex="-1"></a>)</span>
 <span id="cb16-9"><a href="#cb16-9" tabindex="-1"></a><span class="co">#&gt; ℹ Fetching 3 items...</span></span>
-<span id="cb16-10"><a href="#cb16-10" tabindex="-1"></a><span class="co">#&gt; ! No observations found for study &quot;study2&quot;.</span></span>
-<span id="cb16-11"><a href="#cb16-11" tabindex="-1"></a><span class="co">#&gt; ℹ Using cached response for &#39;/observations&#39;.</span></span>
-<span id="cb16-12"><a href="#cb16-12" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb16-13"><a href="#cb16-13" tabindex="-1"></a><span class="co">#&gt; ! No observations found for study &quot;study3&quot;.</span></span>
-<span id="cb16-14"><a href="#cb16-14" tabindex="-1"></a><span class="co">#&gt; ✔ Fetched 2 rows from 3 of 3 IDs.</span></span>
-<span id="cb16-15"><a href="#cb16-15" tabindex="-1"></a>all_data</span>
-<span id="cb16-16"><a href="#cb16-16" tabindex="-1"></a><span class="co">#&gt; # A tibble: 2 × 6</span></span>
-<span id="cb16-17"><a href="#cb16-17" tabindex="-1"></a><span class="co">#&gt;   observationUnitDbId observationUnitName germplasmDbId germplasmName  studyDbId</span></span>
-<span id="cb16-18"><a href="#cb16-18" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;               &lt;chr&gt;               &lt;chr&gt;         &lt;chr&gt;          &lt;chr&gt;    </span></span>
-<span id="cb16-19"><a href="#cb16-19" tabindex="-1"></a><span class="co">#&gt; 1 observation_unit1   Plot 1              germplasm1    Tomatillo Fan… study1   </span></span>
-<span id="cb16-20"><a href="#cb16-20" tabindex="-1"></a><span class="co">#&gt; 2 observation_unit2   Plot 2              germplasm2    Tomatillo Fan… study1   </span></span>
-<span id="cb16-21"><a href="#cb16-21" tabindex="-1"></a><span class="co">#&gt; # ℹ 1 more variable: `Corn Stalk Height` &lt;list&gt;</span></span></code></pre></div>
+<span id="cb16-10"><a href="#cb16-10" tabindex="-1"></a><span class="co">#&gt; Warning: package &#39;future&#39; was built under R version 4.6.2</span></span>
+<span id="cb16-11"><a href="#cb16-11" tabindex="-1"></a><span class="co">#&gt; Warning: package &#39;future&#39; was built under R version 4.6.2</span></span>
+<span id="cb16-12"><a href="#cb16-12" tabindex="-1"></a><span class="co">#&gt; ! No observations found for study &quot;study2&quot;.</span></span>
+<span id="cb16-13"><a href="#cb16-13" tabindex="-1"></a><span class="co">#&gt; ℹ Using cached response for &#39;/observations&#39;.</span></span>
+<span id="cb16-14"><a href="#cb16-14" tabindex="-1"></a><span class="co">#&gt; ! No observations found for study &quot;study3&quot;.</span></span>
+<span id="cb16-15"><a href="#cb16-15" tabindex="-1"></a><span class="co">#&gt; ✔ Fetched 2 rows from 3 of 3 IDs.</span></span>
+<span id="cb16-16"><a href="#cb16-16" tabindex="-1"></a>all_data</span>
+<span id="cb16-17"><a href="#cb16-17" tabindex="-1"></a><span class="co">#&gt; # A tibble: 2 × 6</span></span>
+<span id="cb16-18"><a href="#cb16-18" tabindex="-1"></a><span class="co">#&gt;   observationUnitDbId observationUnitName germplasmDbId germplasmName  studyDbId</span></span>
+<span id="cb16-19"><a href="#cb16-19" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;               &lt;chr&gt;               &lt;chr&gt;         &lt;chr&gt;          &lt;chr&gt;    </span></span>
+<span id="cb16-20"><a href="#cb16-20" tabindex="-1"></a><span class="co">#&gt; 1 observation_unit1   Plot 1              germplasm1    Tomatillo Fan… study1   </span></span>
+<span id="cb16-21"><a href="#cb16-21" tabindex="-1"></a><span class="co">#&gt; 2 observation_unit2   Plot 2              germplasm2    Tomatillo Fan… study1   </span></span>
+<span id="cb16-22"><a href="#cb16-22" tabindex="-1"></a><span class="co">#&gt; # ℹ 1 more variable: `Corn Stalk Height` &lt;list&gt;</span></span></code></pre></div>
 <p>As above, this server’s studies have no observations, so
 <code>all_data</code> is an empty tibble here too — the call itself, and
 the parallel-fetch mechanics, are real.</p>

@@ -1,3 +1,26 @@
+# brapiR2 0.2.2
+
+## Documentation
+
+* Examples no longer hardcode test-server IDs such as `"list1"`, `"study1"`
+  or `"variantset1"`, which failed R CMD check once the server's demo data
+  changed. They now look up an existing ID with the matching list function
+  first, and do nothing when the server returns none. The README quick start
+  and the genomic selection article look IDs up the same way (#75).
+
+* Examples that use the test server now catch a failed request with
+  `tryCatch()` and print the error as a message, so they no longer error if
+  the server answers `brapi_ping()` but then fails a request. If a request
+  fails partway through building the vignette or the articles, the failing
+  chunk shows the error with a note, and the remaining live chunks are
+  skipped instead of stopping the build (#79).
+
+## Internal
+
+* The pkgcheck workflow now runs when R-CMD-check finishes on `main`, or by
+  hand, instead of on every push and pull request. It used to finish first
+  and so graded the previous commit's R-CMD-check (#42).
+
 # brapiR2 0.2.1
 
 ## Bug fixes

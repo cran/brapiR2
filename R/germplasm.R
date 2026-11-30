@@ -25,7 +25,9 @@
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_germplasm(con)
+#'   tryCatch({
+#'     brapi_germplasm(con)
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'
@@ -50,7 +52,12 @@ brapi_germplasm <- function(con, ...) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_germplasm_detail(con, "germplasm1")
+#'   tryCatch({
+#'     germplasm <- brapi_germplasm(con)
+#'     if (nrow(germplasm) > 0) {
+#'       brapi_germplasm_detail(con, germplasm$germplasmDbId[1])
+#'     }
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'
@@ -89,7 +96,12 @@ brapi_germplasm_detail <- function(con, germplasmDbId) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_germplasm_pedigree(con, "germplasm1")
+#'   tryCatch({
+#'     germplasm <- brapi_germplasm(con)
+#'     if (nrow(germplasm) > 0) {
+#'       brapi_germplasm_pedigree(con, germplasm$germplasmDbId[1])
+#'     }
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'
@@ -131,7 +143,12 @@ brapi_germplasm_pedigree <- function(con, germplasmDbId, ...) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_germplasm_progeny(con, "germplasm1")
+#'   tryCatch({
+#'     germplasm <- brapi_germplasm(con)
+#'     if (nrow(germplasm) > 0) {
+#'       brapi_germplasm_progeny(con, germplasm$germplasmDbId[1])
+#'     }
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'
@@ -170,7 +187,9 @@ brapi_germplasm_progeny <- function(con, germplasmDbId, ...) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_germplasm_attributes(con)
+#'   tryCatch({
+#'     brapi_germplasm_attributes(con)
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'
@@ -199,7 +218,9 @@ brapi_germplasm_attributes <- function(con, ...) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_crosses(con)
+#'   tryCatch({
+#'     brapi_crosses(con)
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'
@@ -229,7 +250,9 @@ brapi_crosses <- function(con, ...) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_crossing_projects(con)
+#'   tryCatch({
+#'     brapi_crossing_projects(con)
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'
@@ -258,7 +281,9 @@ brapi_crossing_projects <- function(con, ...) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_seed_lots(con)
+#'   tryCatch({
+#'     brapi_seed_lots(con)
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'
@@ -288,7 +313,9 @@ brapi_seed_lots <- function(con, ...) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_search_germplasm(con, commonCropNames = "Tomatillo")
+#'   tryCatch({
+#'     brapi_search_germplasm(con, commonCropNames = "Tomatillo")
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'
@@ -367,7 +394,9 @@ brapi_search_germplasm <- function(con,
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_pedigree(con, includeParents = TRUE, includeProgeny = TRUE)
+#'   tryCatch({
+#'     brapi_pedigree(con, includeParents = TRUE, includeProgeny = TRUE)
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'
@@ -420,7 +449,9 @@ brapi_pedigree <- function(con, germplasmDbId = NULL, includeParents = NULL,
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_search_pedigree(con, includeParents = TRUE)
+#'   tryCatch({
+#'     brapi_search_pedigree(con, includeParents = TRUE)
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'

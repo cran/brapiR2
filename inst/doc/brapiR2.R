@@ -6,6 +6,19 @@ server_up <- isTRUE(tryCatch(
   error = function(e) FALSE
 ))
 
+# If a request fails partway through, the live chunks (eval = server_up,
+# error = 1) stop at the error instead of failing the build. This hook shows
+# the error with a note, and setting server_up to FALSE skips the live
+# chunks after it.
+knitr::knit_hooks$set(error = function(x, options) {
+  server_up <<- FALSE
+  paste0(
+    "\n\n```\n", x, "```\n\n",
+    "> **Note:** a request to the test server failed while this page was ",
+    "built, so the live output after this point was skipped.\n\n"
+  )
+})
+
 ## ----server-down-notice, eval = !server_up, echo = FALSE, results = "asis"----
 # cat(
 #   "> **Note:** the public BrAPI test server",
@@ -22,13 +35,13 @@ server_up <- isTRUE(tryCatch(
 #   repos = c("https://ropensci.r-universe.dev", "https://cloud.r-project.org")
 # )
 
-## ----connect, eval = server_up------------------------------------------------
+## ----connect, eval = server_up, error = 1-------------------------------------
 library(brapiR2)
 
 con <- brapi_connection("https://test-server.brapi.org")
 con
 
-## ----explore, eval = server_up------------------------------------------------
+## ----explore, eval = server_up, error = 1-------------------------------------
 library(dplyr)
 
 # List all breeding programs
@@ -43,12 +56,12 @@ trials
 studies <- brapi_studies(con, trialDbId = trials$trialDbId[1])
 studies
 
-## ----pheno, eval = server_up--------------------------------------------------
+## ----pheno, eval = server_up, error = 1---------------------------------------
 # Get analysis-ready wide format: one row per plot, one column per trait
 data <- brapi_study_data(con, studies$studyDbId[1], fallback = TRUE)
 data
 
-## ----pheno-summary, eval = server_up------------------------------------------
+## ----pheno-summary, eval = server_up, error = 1-------------------------------
 if (nrow(data) > 0) {
   trait_cols <- setdiff(
     names(data),
@@ -69,26 +82,26 @@ if (nrow(data) > 0) {
   cat("No observations available for this study on the public test server.\n")
 }
 
-## ----geno, eval = server_up---------------------------------------------------
+## ----geno, eval = server_up, error = 1----------------------------------------
 # List available variant sets (genotyping datasets)
 vsets <- brapi_variant_sets(con)
 vsets
 
 vs_id <- vsets$variantSetDbId[1]
 
-## ----geno-map, eval = server_up-----------------------------------------------
+## ----geno-map, eval = server_up, error = 1------------------------------------
 # Positions for every variant in the set, wherever they have been placed
 markers <- brapi_get_marker_map(con, variantSetDbId = vs_id)
 markers
 
-## ----geno-map-by-id, eval = server_up-----------------------------------------
+## ----geno-map-by-id, eval = server_up, error = 1------------------------------
 maps <- brapi_maps(con)
 maps[, c("mapDbId", "mapName", "type", "unit")]
 
-## ----geno-map-by-id-2, eval = server_up---------------------------------------
+## ----geno-map-by-id-2, eval = server_up, error = 1----------------------------
 brapi_get_marker_map(con, mapDbId = maps$mapDbId[1])
 
-## ----geno-dosage, eval = server_up--------------------------------------------
+## ----geno-dosage, eval = server_up, error = 1---------------------------------
 # Get dosage matrix for genomic selection (samples x markers, values 0/1/2)
 dosage <- brapi_get_dosage_matrix(con, vs_id)
 dim(dosage)
@@ -129,7 +142,7 @@ dosage[seq_len(min(3, nrow(dosage))), seq_len(min(5, ncol(dosage)))]
 #   password = keyring::key_get("brapiR2_my-breedbase", username = "my_username")
 # )
 
-## ----performance, eval = server_up--------------------------------------------
+## ----performance, eval = server_up, error = 1---------------------------------
 # Enable caching — repeated calls within the TTL return instantly
 cache_dir <- tempfile("brapi_cache_")
 dir.create(cache_dir)
@@ -144,7 +157,7 @@ brapi_programs(perf_con)
 # Clear all cached files
 brapi_cache_clear(perf_con)
 
-## ----parallel, eval = server_up && requireNamespace("furrr", quietly = TRUE) && requireNamespace("future", quietly = TRUE)----
+## ----parallel, eval = server_up && requireNamespace("furrr", quietly = TRUE) && requireNamespace("future", quietly = TRUE), error = 1----
 future::plan(future::multisession, workers = 2)
 
 # Fetch study data from multiple studies in parallel (all studies on the
@@ -155,7 +168,7 @@ all_data <- brapi_fetch_parallel(
 )
 all_data
 
-## ----cleanup-parallel, eval = server_up && requireNamespace("future", quietly = TRUE)----
+## ----cleanup-parallel, eval = requireNamespace("future", quietly = TRUE)------
 future::plan(future::sequential)
 
 ## ----qbms-example, eval = FALSE-----------------------------------------------

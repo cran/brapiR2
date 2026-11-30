@@ -31,7 +31,9 @@
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_maps(con)
+#'   tryCatch({
+#'     brapi_maps(con)
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'
@@ -57,7 +59,12 @@ brapi_maps <- function(con, ...) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_map(con, "genome_map1")
+#'   tryCatch({
+#'     maps <- brapi_maps(con)
+#'     if (nrow(maps) > 0) {
+#'       brapi_map(con, maps$mapDbId[1])
+#'     }
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'
@@ -85,7 +92,12 @@ brapi_map <- function(con, mapDbId) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_map_linkage_groups(con, "genome_map1")
+#'   tryCatch({
+#'     maps <- brapi_maps(con)
+#'     if (nrow(maps) > 0) {
+#'       brapi_map_linkage_groups(con, maps$mapDbId[1])
+#'     }
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'
@@ -132,7 +144,12 @@ brapi_map_linkage_groups <- function(con, mapDbId) {
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_marker_positions(con, mapDbId = "genome_map1")
+#'   tryCatch({
+#'     maps <- brapi_maps(con)
+#'     if (nrow(maps) > 0) {
+#'       brapi_marker_positions(con, mapDbId = maps$mapDbId[1])
+#'     }
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'
@@ -176,10 +193,15 @@ brapi_marker_positions <- function(con, mapDbId = NULL, variantDbId = NULL,
 #' \donttest{
 #' con <- brapi_connection("https://test-server.brapi.org")
 #' if (brapi_ping(con)) {
-#'   brapi_search_marker_positions(
-#'     con,
-#'     variantDbIds = c("variant01", "variant02")
-#'   )
+#'   tryCatch({
+#'     variants <- brapi_variants(con)
+#'     if (nrow(variants) > 0) {
+#'       brapi_search_marker_positions(
+#'         con,
+#'         variantDbIds = head(variants$variantDbId, 2)
+#'       )
+#'     }
+#'   }, error = function(e) message(conditionMessage(e)))
 #' }
 #' }
 #'
